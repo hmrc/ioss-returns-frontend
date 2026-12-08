@@ -220,6 +220,7 @@ soldToCountry.error.duplicate = You selected this country already. Select a diff
 soldToCountry.error.required = Select a country you sold to
 soldToCountry.intermediary.error.required = Select a country they sold to
 soldToCountry.change.hidden = which country you sold to
+soldToCountry.hint = Start typing in the box to find the country name
 
 vatRatesFromCountry.title = Which VAT rates did you sell goods at?
 vatRatesFromCountry.intermediary.title = Which VAT rates did they sell goods at?
