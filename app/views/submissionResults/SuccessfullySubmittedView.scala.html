@@ -48,11 +48,22 @@
         }
     }
 
+    @headingText = @{
+        clientName match {
+            case Some(clientName) if(isIntermediary) => {
+                messages("successfullySubmitted.intermediary.heading", returnReference)
+            }
+            case _ => {
+                messages("successfullySubmitted.heading", returnReference)
+            }
+        }
+    }
+
     @layout(pageTitle = titleNoForm(titleText), maybeIossNumber = Some(iossNumber), showBackLink =false) {
 
         @govukPanel(Panel(
             title = Text(titleText),
-            content = HtmlContent(messages("successfullySubmitted.heading", returnReference))
+            content = HtmlContent(headingText)
         ))
 
         @if(nilReturn) {
