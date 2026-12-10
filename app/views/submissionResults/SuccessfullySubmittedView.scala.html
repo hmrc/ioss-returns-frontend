@@ -49,10 +49,13 @@
     }
 
     @headingText = @{
-        if(isIntermediary) {
-            messages("successfullySubmitted.intermediary.heading", returnReference)
-        } else {
-            messages("successfullySubmitted.heading", returnReference)
+        clientName match {
+            case Some(clientName) if(isIntermediary) => {
+                messages("successfullySubmitted.intermediary.heading", returnReference)
+            }
+            case _ => {
+                messages("successfullySubmitted.heading", returnReference)
+            }
         }
     }
 
