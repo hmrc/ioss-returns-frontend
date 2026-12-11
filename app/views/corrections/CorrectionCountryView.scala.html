@@ -38,18 +38,34 @@
     @if(form.errors.nonEmpty) {
       @govukErrorSummary(ErrorSummaryViewModel(form))
     }
+
+    <h1 class="govuk-heading-l">
+        <span class="govuk-caption-l">
+            @if(isIntermediary) {
+                @messages("correctionCountry.intermediary.caption", companyName, correctionPeriod.displayText)
+            } else {
+                @messages("correctionCountry.caption", correctionPeriod.displayText)
+            }
+        </span>
+
+        @messages("correctionCountry.heading")
+    </h1>
+
+    <p class="govuk-body">
+        @if(isIntermediary) {
+            @messages("correctionCountry.intermediary.p1")
+        } else {
+            @messages("correctionCountry.p1")
+        }
+    </p>
+
     @govukSelect(
       SelectViewModel(
         field = form("value"),
         items = Country.euCountryWithNISelectItems,
         label = HmrcPageHeadingLabel(
-          content = messages("correctionCountry.heading"),
-          caption = if(isIntermediary)  {
-              messages("correctionCountry.intermediary.caption", companyName, correctionPeriod.displayText)
-          } else {
-              messages("correctionCountry.caption", correctionPeriod.displayText)
-          },
-            classes = "govuk-label--l"
+            content = messages("correctionCountry.heading"),
+            classes = "govuk-visually-hidden"
         )
       ).asAccessibleAutocomplete(Some(
         AccessibleAutocomplete(
@@ -57,11 +73,7 @@
           defaultValue = Some("")
         )
       ))
-        .withHint(HintViewModel(if(isIntermediary) {
-            messages("correctionCountry.intermediary.hint")
-        } else {
-            messages("correctionCountry.hint")
-        }))
+        .withHint(HintViewModel(messages("correctionCountry.hint")))
     )
 
     @button(

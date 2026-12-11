@@ -364,10 +364,11 @@ correctionCountry.caption = Correction month: {0}
 correctionCountry.intermediary.caption = {0}Correction month: {1}
 correctionCountry.checkYourAnswersLabel = Country sold to
 correctionCountry.change.hidden = which country you sold to
-correctionCountry.hint = You can also add a new country that was not included in your previous return.
-correctionCountry.intermediary.hint = You can also add a new country that was not included in their previous return.
+correctionCountry.p1 = You can also add a new country that was not included in your previous return.
+correctionCountry.intermediary.p1 = You can also add a new country that was not included in their previous return.
 correctionCountry.error.required = Select which country you would like to correct
 correctionCountry.error.duplicate = You selected this country already. Select a different one.
+correctionCountry.hint = Start typing in the box to find the country name
 
 correctionReturnYear.title = What is the year of the return you want to correct?
 correctionReturnYear.heading = What is the year of the return you want to correct?
