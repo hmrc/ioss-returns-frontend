@@ -31,26 +31,7 @@
 
 @(form: Form[_], waypoints: Waypoints, iossNumber: String, period: Period, periodIndex: Index, correctionPeriod: Period, index: Index, isIntermediary: Boolean, companyName: String)(implicit request: Request[_], messages: Messages)
 
-@layout(pageTitle = title(form, messages("correctionCountry.title")), maybeIossNumber = Some(iossNumber)) {
-
-  @formHelper(action = controllers.corrections.routes.CorrectionCountryController.onSubmit(waypoints, iossNumber, periodIndex, index)) {
-
-    @if(form.errors.nonEmpty) {
-      @govukErrorSummary(ErrorSummaryViewModel(form))
-    }
-
-    <h1 class="govuk-heading-l">
-        <span class="govuk-caption-l">
-            @if(isIntermediary) {
-                @messages("correctionCountry.intermediary.caption", companyName, correctionPeriod.displayText)
-            } else {
-                @messages("correctionCountry.caption", correctionPeriod.displayText)
-            }
-        </span>
-
-        @messages("correctionCountry.heading")
-    </h1>
-
+@countryHint = {
     <p class="govuk-body">
         @if(isIntermediary) {
             @messages("correctionCountry.intermediary.p1")
@@ -59,13 +40,29 @@
         }
     </p>
 
+    @messages("correctionCountry.hint")
+}
+
+@layout(pageTitle = title(form, messages("correctionCountry.title")), maybeIossNumber = Some(iossNumber)) {
+
+  @formHelper(action = controllers.corrections.routes.CorrectionCountryController.onSubmit(waypoints, iossNumber, periodIndex, index)) {
+
+    @if(form.errors.nonEmpty) {
+      @govukErrorSummary(ErrorSummaryViewModel(form))
+    }
+
     @govukSelect(
       SelectViewModel(
         field = form("value"),
         items = Country.euCountryWithNISelectItems,
         label = HmrcPageHeadingLabel(
-            content = messages("correctionCountry.heading"),
-            classes = "govuk-visually-hidden"
+          content = messages("correctionCountry.heading"),
+          caption = if(isIntermediary)  {
+              messages("correctionCountry.intermediary.caption", companyName, correctionPeriod.displayText)
+          } else {
+              messages("correctionCountry.caption", correctionPeriod.displayText)
+          },
+            classes = "govuk-label--l"
         )
       ).asAccessibleAutocomplete(Some(
         AccessibleAutocomplete(
@@ -73,7 +70,7 @@
           defaultValue = Some("")
         )
       ))
-        .withHint(HintViewModel(messages("correctionCountry.hint")))
+        .withHint(HintViewModel(HtmlContent(countryHint)))
     )
 
     @button(
