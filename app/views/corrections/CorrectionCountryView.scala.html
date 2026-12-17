@@ -31,6 +31,18 @@
 
 @(form: Form[_], waypoints: Waypoints, iossNumber: String, period: Period, periodIndex: Index, correctionPeriod: Period, index: Index, isIntermediary: Boolean, companyName: String)(implicit request: Request[_], messages: Messages)
 
+@countryHint = {
+    <p class="govuk-body">
+        @if(isIntermediary) {
+            @messages("correctionCountry.intermediary.p1")
+        } else {
+            @messages("correctionCountry.p1")
+        }
+    </p>
+
+    @messages("correctionCountry.hint")
+}
+
 @layout(pageTitle = title(form, messages("correctionCountry.title")), maybeIossNumber = Some(iossNumber)) {
 
   @formHelper(action = controllers.corrections.routes.CorrectionCountryController.onSubmit(waypoints, iossNumber, periodIndex, index)) {
@@ -38,6 +50,7 @@
     @if(form.errors.nonEmpty) {
       @govukErrorSummary(ErrorSummaryViewModel(form))
     }
+
     @govukSelect(
       SelectViewModel(
         field = form("value"),
@@ -57,11 +70,7 @@
           defaultValue = Some("")
         )
       ))
-        .withHint(HintViewModel(if(isIntermediary) {
-            messages("correctionCountry.intermediary.hint")
-        } else {
-            messages("correctionCountry.hint")
-        }))
+        .withHint(HintViewModel(HtmlContent(countryHint)))
     )
 
     @button(
