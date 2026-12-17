@@ -55,8 +55,11 @@ class CoreVatReturnService @Inject()(
         case response if response.status == CREATED =>
           logger.info("Successful core vat return submission")
           totalAmountVatDueGBP
-        case response => logger.error(s"Got error while submitting VAT return ${response.status} with body ${response.body}")
-          throw new Exception(s"Error while submitting VAT return ${response.status} with body ${response.body}")
+        case response =>
+          val errorMessage = s"Got error while submitting VAT return for ioss number ${coreVatReturn.traderId.IOSSNumber} " +
+            s"and intermediary ${coreVatReturn.traderId.intermediary} ${response.status} with body ${response.body}"
+          logger.error(errorMessage)
+          throw new Exception(errorMessage)
       }
     }
   }
